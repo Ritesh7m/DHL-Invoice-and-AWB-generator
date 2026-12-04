@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { invoiceNumberPattern } from '../lib/invoice-number';
+import { createClientUuid } from '../lib/client-uuid';
 
 async function carrierAction(body) {
   const response = await fetch('/api/carrier', {
@@ -51,7 +52,7 @@ export function CarrierTools() {
 
   async function sendLabels() {
     const next = job || {
-      id:crypto.randomUUID(),
+      id:createClientUuid(),
       invoices:invoiceInput.trim().toUpperCase().split(/[\s,]+/).filter(Boolean),
     };
     if (!next.invoices.length || next.invoices.some(invoice => !invoiceNumberPattern.test(invoice))) {

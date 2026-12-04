@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Box, ChevronDown, FilePlus2, FileX2, Layers3, Plus, Search, Truck, Weight, X } from 'lucide-react';
 import { orderNumberPattern, products } from '../lib/products';
 import { CarrierTools } from './carrier-tools';
+import { createClientUuid } from '../lib/client-uuid';
 
 
 const emptyDetails = {name:'', email:'', phone:'', address1:'', address2:'', address3:'', city:'', state:'', postal:'', country:'', orderValue:''};
@@ -253,7 +254,7 @@ export default function Dashboard() {
       country:row.country.trim().toUpperCase(),state:row.state.trim().toUpperCase(),
       weight:Number(row.weight), quantity:Number(row.quantity),
     }));
-    void sendBatch(crypto.randomUUID(), orderRows);
+    void sendBatch(createClientUuid(), orderRows);
   }
 
   function clearBatch() {
